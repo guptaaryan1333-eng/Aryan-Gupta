@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSEB Class 12 Commerce — Roadmap to 95% AI Study OS</title>
+
+  <!-- Google Fonts: Inter + Noto Sans Devanagari for crisp Hindi rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+    /* OMR Bubble transition */
+    .omr-bubble {
+      transition: all 0.15s ease;
+    }
+
+    /* Print Styling for Clean PDF Export */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-full {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col md:flex-row transition-colors duration-200">
+
+  <!-- Toast Notification Container (No alert() used anywhere) -->
+  <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Confirmation Modal (Custom replacement for confirm()) -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-6">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Confirm Action</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-400 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Cancel</button>
+        <button id="confirm-ok" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP LEFT SIDEBAR -->
+  <aside class="no-print hidden md:flex md:flex-col w-72 bg-slate-900 text-slate-100 border-r border-slate-800 shrink-0 h-screen sticky top-0">
+    <!-- Brand -->
+    <div class="p-5 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/30">
+          <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight text-white leading-tight">Roadmap to 95%</h1>
+          <p class="text-xs text-amber-400 font-semibold">BSEB Class 12 Commerce OS</p>
+        </div>
+      </div>
+      <!-- Active Day Pill -->
+      <div class="mt-4 bg-slate-800/80 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Active Working Day</p>
+          <p id="sidebar-active-day" class="text-sm font-bold text-white">Day 05 — Phase 1</p>
+        </div>
+        <span class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">LIVE</span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Dashboard &amp; 30-Day Map</span>
+      </button>
+      <button onclick="switchTab('notes')" data-nav="notes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="book-open-text" class="w-4 h-4"></i>
+        <span>Slots 1 &amp; 2: Notes Studio</span>
+      </button>
+      <button onclick="switchTab('omr')" data-nav="omr" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <span>Slot 3: 100-MCQ OMR</span>
+      </button>
+      <button onclick="switchTab('slot4')" data-nav="slot4" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="scan-eye" class="w-4 h-4"></i>
+        <span>Slot 4: AI Photo Grader</span>
+      </button>
+      <button onclick="switchTab('mistakes')" data-nav="mistakes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+        <span class="flex-1 text-left">Mistake Bank &amp; Coach</span>
+        <span id="sidebar-mistake-badge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500/20 text-rose-300">15</span>
+      </button>
+    </nav>
+
+    <!-- Footer Utilities: Theme + Backup/Restore -->
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+        <span class="flex items-center gap-2"><i data-lucide="sun-moon" class="w-4 h-4 text-amber-400"></i> Theme Mode</span>
+        <span id="theme-label" class="text-slate-400">Light</span>
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportBackup()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition" title="Download JSON Backup">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i> Backup
+        </button>
+        <label class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition cursor-pointer" title="Restore JSON Backup">
+          <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-400"></i> Restore
+          <input type="file" id="restore-input" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOP HEADER -->
+  <header class="no-print md:hidden sticky top-0 z-40 bg-slate-900 text-white px-4 py-3 flex items-center justify-between border-b border-slate-800 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+      </div>
+      <div>
+        <h1 class="font-bold text-sm leading-tight">Roadmap to 95% OS</h1>
+        <p id="mobile-active-day" class="text-[11px] text-amber-400 font-medium">Day 05 • BSEB Commerce</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="exportBackup()" class="p-2 rounded-lg bg-slate-800 text-emerald-400" title="Backup Data">
+        <i data-lucide="download" class="w-4 h-4"></i>
+      </button>
+      <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 text-amber-400" title="Toggle Theme">
+        <i data-lucide="sun-moon" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="print-full flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 max-w-7xl mx-auto w-full">
+
+    <!-- ==================== TAB 1: DASHBOARD & 30-DAY ROADMAP ==================== -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- Top Resume Banner -->
+      <div class="no-print bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-indigo-500/20 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+            <span id="banner-day-badge">ACTIVE DAY 05 • PHASE 1</span>
+          </div>
+          <h2 id="banner-title" class="text-xl sm:text-2xl font-extrabold tracking-tight">Resume Day 05 — Slot 4 Pending</h2>
+          <p id="banner-subtitle" class="text-sm text-slate-300">Economics: National Income &amp; Aggregates • Eng Ch 5 &amp; Hin Ch 5 (रोज़)</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="switchTab('slot4')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-md shadow-indigo-600/30 flex items-center gap-2 transition">
+            <i data-lucide="scan-eye" class="w-4 h-4"></i> Open Slot 4 Grader
+          </button>
+          <button onclick="switchTab('notes')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/15 flex items-center gap-2 transition">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Study Notes
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="no-print grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Overall Progress</span>
+            <span class="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+          </div>
+          <p id="kpi-progress" class="text-2xl font-extrabold text-slate-900 dark:text-white">19 / 120</p>
+          <p id="kpi-days-done" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">4 Full Days + Day 5 (3/4)</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">BSEB Target Score</span>
+            <span class="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400"><i data-lucide="award" class="w-4 h-4"></i></span>
+          </div>
+          <p class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">95%+</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">475+ / 500 Board Marks</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Latest OMR Score</span>
+            <span class="p-1.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400"><i data-lucide="target" class="w-4 h-4"></i></span>
+          </div>
+          <p id="kpi-omr" class="text-2xl font-extrabold text-slate-900 dark:text-white">85 / 100</p>
+          <p id="kpi-omr-sub" class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-0.5">Eco 35 • Eng 36 • Hin 14</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-rose-400 transition" onclick="switchTab('mistakes')">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Active Mistake Traps</span>
+            <span class="p-1.5 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400"><i data-lucide="alert-triangle" class="w-4 h-4"></i></span>
+          </div>
+          <p id="kpi-mistakes" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">15</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Click to fix in Mistake Bank</p>
+        </div>
+      </div>
+
+      <!-- 30-Day Colorful Timetable Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">30-Day Complete BSEB Study Timetable</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Click any row to set as Active Day • Click S1–S4 pills to toggle completion</p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <select id="phase-filter" onchange="renderTimetable()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">
+              <option value="all">All Phases (Days 1–30)</option>
+              <option value="1">Phase 1: Economics &amp; Prose (1–13)</option>
+              <option value="2">Phase 2: BST &amp; Poetry (14–21)</option>
+              <option value="3">Phase 3: Accountancy &amp; Writing (22–27)</option>
+              <option value="4">Phase 4: Full Mock Simulations (28–30)</option>
+            </select>
+            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Colorful Timetable
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-3 font-bold w-20">Day</th>
+                <th class="py-3 px-3 font-bold">Slot 1: Core Commerce Topic</th>
+                <th class="py-3 px-3 font-bold">Slot 2: English &amp; Hindi Topic</th>
+                <th class="py-3 px-3 font-bold text-center w-48">4-Slot Status (S1–S4)</th>
+              </tr>
+            </thead>
+            <tbody id="timetable-body" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SLOTS 1 & 2 AI DESCRIPTIVE NOTES STUDIO ==================== -->
+    <section id="tab-notes" class="tab-panel hidden space-y-5">
+      <!-- Controls Bar -->
+      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Select Study Day</label>
+            <select id="notes-day-select" onchange="onNotesSelectionChange()" class="px-3 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white max-w-xs">
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Select Slot</label>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+              <button id="notes-slot1-btn" onclick="setNotesSlot(1)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Slot 1: Core Commerce</button>
+              <button id="notes-slot2-btn" onclick="setNotesSlot(2)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Slot 2: English &amp; Hindi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-generate-notes" onclick="generateAINotes()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/25 flex items-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Generate AI Long-Form BSEB Notes
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i> Save / Print PDF
+          </button>
+          <button id="btn-notes-complete" onclick="toggleCurrentNoteSlotComplete()" class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="check-circle" class="w-4 h-4"></i> Mark Complete
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="notes-loading" class="no-print hidden bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="font-bold text-slate-900 dark:text-white">Generating Exhaustive Two-Column BSEB Notes with Gemini AI...</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Building beginner-friendly long summaries + Most Repeated Bihar Board Exam Traps</p>
+      </div>
+
+      <!-- Rendered Two-Column Study Notes Container -->
+      <div id="notes-display" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SLOT 3 — 100-MCQ OMR MARATHON ENGINE ==================== -->
+    <section id="tab-omr" class="tab-panel hidden space-y-5">
+      <!-- Top Controls & Score Summary -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Marathon Day</label>
+              <select id="omr-day-select" onchange="onOmrDayChange()" class="px-3 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Active Batch (10 MCQs each)</label>
+              <select id="omr-batch-select" onchange="renderOmrBatch()" class="px-3 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">
+                <option value="1">Batch 1 (Q1–Q10)</option>
+                <option value="2">Batch 2 (Q11–Q20)</option>
+                <option value="3">Batch 3 (Q21–Q30)</option>
+                <option value="4">Batch 4 (Q31–Q40)</option>
+                <option value="5">Batch 5 (Q41–Q50)</option>
+                <option value="6">Batch 6 (Q51–Q60)</option>
+                <option value="7">Batch 7 (Q61–Q70)</option>
+                <option value="8">Batch 8 (Q71–Q80)</option>
+                <option value="9">Batch 9 (Q81–Q90)</option>
+                <option value="10">Batch 10 (Q91–Q100)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-generate-batch" onclick="generateOmrBatch()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/25 flex items-center gap-2 transition">
+              <i data-lucide="zap" class="w-4 h-4"></i> Generate Batch (10 MCQs)
+            </button>
+          </div>
+        </div>
+
+        <!-- Batch Progress Pills (1 to 10) -->
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5" id="omr-batch-pills"></div>
+
+        <!-- Running Score & Subject Accuracy Bars -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+            <p class="text-[11px] font-bold uppercase text-slate-500">Day Marathon Score</p>
+            <p id="omr-total-score" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">85 / 100</p>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>Core Commerce</span><span id="omr-sub-core">35/40</span></div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div id="omr-bar-core" class="h-full bg-indigo-500 rounded-full" style="width:87.5%"></div></div>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>English</span><span id="omr-sub-eng">36/40</span></div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div id="omr-bar-eng" class="h-full bg-emerald-500 rounded-full" style="width:90%"></div></div>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>Hindi</span><span id="omr-sub-hin">14/20</span></div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div id="omr-bar-hin" class="h-full bg-amber-500 rounded-full" style="width:70%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick One-Line OMR Input Bar -->
+      <div id="omr-quick-bar" class="hidden bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="flex-1">
+          <label class="block text-xs font-bold text-indigo-900 dark:text-indigo-300 mb-1">Quick One-Line OMR Bar (e.g., B,C,C,C,B,A,A,B,B,C)</label>
+          <input type="text" id="omr-quick-input" placeholder="Type 10 comma-separated answers: A,B,C,D,A,B,C,D,A,B" class="w-full px-3.5 py-2 rounded-xl text-sm font-mono uppercase bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <button onclick="applyQuickOmr()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold sm:mt-5 transition shrink-0">
+          Apply to Bubbles
+        </button>
+      </div>
+
+      <!-- OMR Loading -->
+      <div id="omr-loading" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="font-bold text-slate-900 dark:text-white">Generating 10 High-Yield BSEB OMR Questions...</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">4 Core Commerce + 4 English + 2 Hindi (Board Exam Pattern)</p>
+      </div>
+
+      <!-- OMR Questions Container -->
+      <div id="omr-questions-container" class="space-y-4"></div>
+
+      <!-- Submit Batch Bar -->
+      <div id="omr-submit-bar" class="hidden flex justify-end gap-3 pt-2">
+        <button onclick="gradeCurrentBatch()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition">
+          <i data-lucide="check-check" class="w-5 h-5"></i> Submit &amp; Grade Batch
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SLOT 4 — SUBJECTIVE DRILL & AI NOTEBOOK PHOTO GRADER ==================== -->
+    <section id="tab-slot4" class="tab-panel hidden space-y-5">
+      <!-- Header & Controls -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Slot 4: Subjective Drill &amp; AI Notebook Photo Grader</h2>
+          <p id="slot4-day-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Day 05 — BSEB Section-B (2-Mark &amp; 5-Mark) + Error-Fix Drill</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-generate-drill" onclick="generateCustomSlot4Drill()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/25 flex items-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Generate Custom Slot 4 Drill
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Subjective Questions -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <h3 class="font-extrabold text-sm uppercase tracking-wider text-indigo-600 dark:text-indigo-400">BSEB Section-B Questions</h3>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold">Write in Notebook or Type</span>
+          </div>
+          <div id="slot4-questions-loading" class="hidden py-8 text-center space-y-2">
+            <div class="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-xs font-semibold text-slate-500">Generating custom drill targeting your Mistake Bank...</p>
+          </div>
+          <div id="slot4-questions-list" class="space-y-4 text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Right: Notebook Photo Upload / Text Submission + AI Grader -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+            <h3 class="font-extrabold text-sm uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="camera" class="w-4 h-4 text-indigo-500"></i> Upload Notebook Photo or Type Answers
+            </h3>
+
+            <!-- Image Dropzone -->
+            <label class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-2xl p-5 text-center cursor-pointer transition bg-slate-50 dark:bg-slate-800/40">
+              <input type="file" id="notebook-photo-input" accept="image/*" class="hidden" onchange="handleNotebookPhotoUpload(event)" />
+              <div id="photo-placeholder" class="space-y-2">
+                <div class="w-11 h-11 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                  <i data-lucide="image-plus" class="w-5 h-5"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Click to Upload Notebook Photo</p>
+                <p class="text-xs text-slate-500">JPG / PNG • Gemini Vision reads handwritten formulas &amp; steps</p>
+              </div>
+              <div id="photo-preview-wrap" class="hidden space-y-2">
+                <img id="photo-preview-img" src="" alt="Notebook Preview" class="max-h-56 mx-auto rounded-xl border border-slate-200 dark:border-slate-700 object-contain" />
+                <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Photo ready for AI evaluation • Click to change</p>
+              </div>
+            </label>
+
+            <!-- Optional Typed Answers -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Or Type Your Answers Here (Optional if photo uploaded)</label>
+              <textarea id="slot4-text-answers" rows="5" placeholder="Q1. Domestic Income is NDP_FC...&#10;Q2. (a) No, because..." class="w-full p-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+
+            <button id="btn-grade-notebook" onclick="gradeSlot4WithAI()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
+              <i data-lucide="scan-eye" class="w-4 h-4"></i> Grade My Notebook with AI
+            </button>
+          </div>
+
+          <!-- AI Evaluation Result Card -->
+          <div id="slot4-grading-loading" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+            <div class="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">AI Examiner is checking your formulas, steps &amp; grammar...</p>
+          </div>
+
+          <div id="slot4-evaluation-result" class="hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-500/40 shadow-sm p-5 space-y-3">
+            <!-- Populated by AI -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MISTAKE BANK & AI STUDY COACH ==================== -->
+    <section id="tab-mistakes" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left 7 cols: Mistake Bank -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="w-5 h-5 text-rose-500"></i> Mistake Bank &amp; Exam Traps
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Wrong OMR questions auto-save here. Mark traps Mastered once fixed.</p>
+              </div>
+              <select id="mistake-subject-filter" onchange="renderMistakeBank()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="All">All Subjects</option>
+                <option value="Economics">Economics</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Accountancy">Accountancy</option>
+                <option value="Business Studies">Business Studies</option>
+              </select>
+            </div>
+
+            <!-- Add Custom Mistake Form -->
+            <div class="flex flex-col sm:flex-row gap-2 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <select id="new-mistake-subject" class="px-2.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <option value="Economics">Economics</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Accountancy">Accountancy</option>
+                <option value="Business Studies">Business Studies</option>
+              </select>
+              <input type="text" id="new-mistake-text" placeholder="Add a custom BSEB trap or formula reminder..." class="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button onclick="addCustomMistake()" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shrink-0">Add Trap</button>
+            </div>
+
+            <!-- Mistake List -->
+            <div id="mistake-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: AI Study Coach Chat -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-[660px] overflow-hidden">
+          <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center">
+                <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold">BSEB AI Study Coach</h3>
+                <p class="text-[11px] text-emerald-400 font-medium">Accounts • Eco • BST • Eng • Hindi</p>
+              </div>
+            </div>
+            <button onclick="clearCoachChat()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-slate-800">Clear</button>
+          </div>
+
+          <div id="coach-messages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-slate-50 dark:bg-slate-950/50 text-sm"></div>
+
+          <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <form onsubmit="sendCoachMessage(event)" class="flex gap-2">
+              <input type="text" id="coach-input" placeholder="Ask a doubt, mnemonic, or journal entry..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" id="btn-coach-send" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold flex items-center justify-center transition">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 py-1.5 px-1 shadow-lg">
+    <button onclick="switchTab('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
+      <span>Map</span>
+    </button>
+    <button onclick="switchTab('notes')" data-nav="notes" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="book-open-text" class="w-5 h-5 mb-0.5"></i>
+      <span>Notes</span>
+    </button>
+    <button onclick="switchTab('omr')" data-nav="omr" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="check-circle-2" class="w-5 h-5 mb-0.5"></i>
+      <span>OMR</span>
+    </button>
+    <button onclick="switchTab('slot4')" data-nav="slot4" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="scan-eye" class="w-5 h-5 mb-0.5"></i>
+      <span>Slot 4</span>
+    </button>
+    <button onclick="switchTab('mistakes')" data-nav="mistakes" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold relative">
+      <i data-lucide="shield-alert" class="w-5 h-5 mb-0.5"></i>
+      <span>Traps</span>
+    </button>
+  </nav>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'bseb_roadmap_95_os_v1';
+    const apiKey = ""; // Provided automatically at runtime
+    const GEMINI_MODEL = 'gemini-3-flash-preview';
+
+    // Exact 30-Day BSEB Class 12 Commerce Curriculum
+    const INITIAL_CURRICULUM = [
+      // Phase 1 (Days 1-13)
+      { day: 1, phase: 1, slot1: 'Accounts: Fundamentals of Partnership', slot2: 'Eng Ch 1 (Indian Civilization) & Hin Ch 1 (बातचीत)', slots: [true, true, true, true] },
+      { day: 2, phase: 1, slot1: 'Accounts: Valuation of Goodwill', slot2: 'Eng Ch 2 (Bharat is My Home) & Hin Ch 2 (उसने कहा था)', slots: [true, true, true, true] },
+      { day: 3, phase: 1, slot1: 'Accounts: Change in Profit-Sharing Ratio', slot2: 'Eng Ch 3 (A Pinch of Snuff) & Hin Ch 3 (संपूर्ण क्रांति)', slots: [true, true, true, true] },
+      { day: 4, phase: 1, slot1: 'Economics: Intro to Macro & Circular Flow', slot2: 'Eng Ch 4 (I Have a Dream) & Hin Ch 4 (अर्धनारीश्वर)', slots: [true, true, true, true] },
+      { day: 5, phase: 1, slot1: 'Economics: National Income & Aggregates', slot2: 'Eng Ch 5 (Ideas That Have Helped Mankind + Articles/Determiners) & Hin Ch 5 (रोज़ + विशेषण व भेद)', slots: [true, true, true, false] },
+      { day: 6, phase: 1, slot1: 'Economics: Measurement of National Income', slot2: 'Eng Ch 6 (The Artist) & Hin Ch 6 (एक लेख और एक पत्र)', slots: [false, false, false, false] },
+      { day: 7, phase: 1, slot1: 'Economics: Money & Banking Systems', slot2: 'Eng Ch 7 (A Child is Born) & Hin Ch 7 (ओ सदानीरा)', slots: [false, false, false, false] },
+      { day: 8, phase: 1, slot1: 'Economics: Determination of Income & Empl. (Part 1)', slot2: 'Eng Ch 8 (How Free is the Press) & Hin Ch 8 (सिपाही की माँ)', slots: [false, false, false, false] },
+      { day: 9, phase: 1, slot1: 'Economics: Determination of Income & Empl. (Part 2)', slot2: 'Eng Ch 9 (The Earth) & Hin Ch 9 (प्रगीत और समाज)', slots: [false, false, false, false] },
+      { day: 10, phase: 1, slot1: 'Economics: Government Budget & Economy', slot2: 'Eng Ch 10 (India Through Traveler\'s Eyes) & Hin Ch 10 (जूठन)', slots: [false, false, false, false] },
+      { day: 11, phase: 1, slot1: 'Economics: Balance of Payments & Forex', slot2: 'Eng Ch 11 (A Marriage Proposal) & Hin Ch 11 (हँसते हुए मेरा अकेलापन)', slots: [false, false, false, false] },
+      { day: 12, phase: 1, slot1: 'Microeconomics: Utility, Demand & Elasticity', slot2: 'Eng Grammar (Tenses & Voice) & Hin Ch 12 (तिरिछ)', slots: [false, false, false, false] },
+      { day: 13, phase: 1, slot1: 'Microeconomics: Producer Behavior & Market Forms', slot2: 'Eng Grammar (Narration) & Hin Ch 13 (शिक्षा)', slots: [false, false, false, false] },
+      // Phase 2 (Days 14-21)
+      { day: 14, phase: 2, slot1: 'BST: Nature & Significance of Management', slot2: 'Eng Poetry Ch 1 (Sweetest Love) & Hin काव्य Ch 1 (कड़बक)', slots: [false, false, false, false] },
+      { day: 15, phase: 2, slot1: 'BST: Principles of Management', slot2: 'Eng Poetry Ch 2 (Song of Myself) & Hin काव्य Ch 2 (पद - सूरदास)', slots: [false, false, false, false] },
+      { day: 16, phase: 2, slot1: 'BST: Business Environment', slot2: 'Eng Poetry Ch 3 (Now Leaves Falling Fast) & Hin काव्य Ch 3 (पद - तुलसीदास)', slots: [false, false, false, false] },
+      { day: 17, phase: 2, slot1: 'BST: Planning & Organizing', slot2: 'Eng Poetry Ch 4 (Ode to Autumn) & Hin काव्य Ch 4 (छप्पय)', slots: [false, false, false, false] },
+      { day: 18, phase: 2, slot1: 'BST: Staffing & Directing', slot2: 'Eng Poetry Ch 5 (An Epitaph) & Hin काव्य Ch 5 (कवित्त)', slots: [false, false, false, false] },
+      { day: 19, phase: 2, slot1: 'BST: Controlling & Financial Management', slot2: 'Eng Poetry Ch 6 (The Soldier) & Hin काव्य Ch 6 (तुमुल कोलाहल कलह में)', slots: [false, false, false, false] },
+      { day: 20, phase: 2, slot1: 'BST: Financial Markets & Marketing', slot2: 'Eng Poetry Ch 7 (Macavity) & Hin काव्य Ch 7 (पुत्र वियोग)', slots: [false, false, false, false] },
+      { day: 21, phase: 2, slot1: 'BST: Consumer Protection & Entrepreneurship', slot2: 'Eng Poetry Ch 8–10 & Hin काव्य Ch 8–13 (हार-जीत / गाँव का घर)', slots: [false, false, false, false] },
+      // Phase 3 (Days 22-27)
+      { day: 22, phase: 3, slot1: 'Accounts: Admission of a Partner', slot2: 'Story of Eng (Old & Middle Eng) & Hin व्याकरण (संधि, समास)', slots: [false, false, false, false] },
+      { day: 23, phase: 3, slot1: 'Accounts: Retirement & Death of a Partner', slot2: 'Story of Eng (Modern English) & Hin व्याकरण (संज्ञा, सर्वनाम)', slots: [false, false, false, false] },
+      { day: 24, phase: 3, slot1: 'Accounts: Dissolution of Partnership Firm', slot2: 'Eng Writing (Letter/Application) & Hin व्याकरण (विशेषण, क्रिया)', slots: [false, false, false, false] },
+      { day: 25, phase: 3, slot1: 'Accounts: Accounting for Share Capital', slot2: 'Eng Writing (Essay & Comprehension) & Hin व्याकरण (काल, कारक)', slots: [false, false, false, false] },
+      { day: 26, phase: 3, slot1: 'Accounts: Accounting for Debentures', slot2: 'Eng Writing (Précis Writing) & Hin व्याकरण (मुहावरे, विलोम)', slots: [false, false, false, false] },
+      { day: 27, phase: 3, slot1: 'Accounts: Company Financials & Cash Flow Statement', slot2: 'Eng & Hin Core Board Formats & Writing Practice', slots: [false, false, false, false] },
+      // Phase 4 (Days 28-30)
+      { day: 28, phase: 4, slot1: 'Full Mock Test 1: Economics + English', slot2: 'Complete 100 MCQs + Section B Subjective', slots: [false, false, false, false] },
+      { day: 29, phase: 4, slot1: 'Full Mock Test 2: Business Studies + Hindi', slot2: 'Complete 100 MCQs + Section B Subjective', slots: [false, false, false, false] },
+      { day: 30, phase: 4, slot1: 'Full Mock Test 3: Accountancy', slot2: 'Practical Numerical Marathon & Financial Statement Formats', slots: [false, false, false, false] },
+    ];
+
+    // Pre-loaded 15 Mistake Bank Traps from Day 5
+    const INITIAL_MISTAKES = [
+      { id: 'm1', subject: 'Economics', text: 'SBI London branch is EXCLUDED from India\'s Domestic Territory (foreign branches of Indian banks belong to host country\'s domestic territory).', mastered: false },
+      { id: 'm2', subject: 'Economics', text: 'Domestic Income is always NDP_FC (Net Domestic Product at Factor Cost), NOT GDP_MP.', mastered: false },
+      { id: 'm3', subject: 'Economics', text: 'NFIA Sign Trap: Domestic → National means ADD NFIA. If NFIA is negative (e.g., -200), adding (-200) subtracts 200.', mastered: false },
+      { id: 'm4', subject: 'Economics', text: 'Dividend paid to shareholders is a Factor Income (INCLUDED), whereas money remitted by a son abroad is a Transfer Income (EXCLUDED).', mastered: false },
+      { id: 'm5', subject: 'Economics', text: 'If Real GDP rises while Nominal GDP stays constant, the general price level has DECREASED (Nominal = Real × Price Index / 100).', mastered: false },
+      { id: 'm6', subject: 'English', text: 'Use "any" in standard interrogative & negative sentences (Is there any milk?); use "some" in affirmative sentences or polite offers.', mastered: false },
+      { id: 'm7', subject: 'English', text: '"the little" means "not much, but all that is available" (e.g., spent the little money he had saved).', mastered: false },
+      { id: 'm8', subject: 'English', text: 'In "Ideas That Have Helped Mankind", Bertrand Russell notes that English robins peck an elderly robin to death (contrast with human old-age pensions).', mastered: false },
+      { id: 'm9', subject: 'English', text: 'Use "a European" (NOT "an") because European begins with the consonant sound "yoo", just like "a university" and "a useful book".', mastered: false },
+      { id: 'm10', subject: 'Hindi', text: 'माप-तौल (किलो, लीटर, मीटर) होने पर हमेशा परिमाणवाचक विशेषण होता है (जैसे: "दो किलो आम" = निश्चित परिमाणवाचक)।', mastered: false },
+      { id: 'm11', subject: 'Hindi', text: 'अज्ञेय जी का जन्म 7 मार्च 1911 (कसया, कुशीनगर, उ.प्र.) को हुआ था। (23 सितंबर 1908 दिनकर जी का जन्मदिवस है)।', mastered: false },
+      { id: 'm12', subject: 'Hindi', text: '\'रोज़\' कहानी में महेश्वर दोपहर को मालती के लिए अखबार में लिपटे "आम" लेकर आते हैं (सेब नहीं)।', mastered: false },
+      { id: 'm13', subject: 'Hindi', text: '\'इक\' प्रत्यय जुड़ने पर प्रथम स्वर दीर्घ हो जाता है: समाज + इक = सामाजिक (समाजिक गलत है), इतिहास + इक = ऐतिहासिक।', mastered: false },
+      { id: 'm14', subject: 'Hindi', text: 'अज्ञेय जी को "कितनी नावों में कितनी बार" के लिए भारतीय ज्ञानपीठ पुरस्कार (1978) मिला था।', mastered: false },
+      { id: 'm15', subject: 'Hindi', text: '"कुछ बच्चे" = अनिश्चित संख्यावाचक विशेषण (बच्चे गिने जा सकते हैं, पर संख्या निश्चित नहीं है)।', mastered: false },
+    ];
+
+    // Pre-loaded Rich Two-Column Notes for Day 5 Slot 1 & Slot 2
+    const INITIAL_NOTES = {
+      '5-1': {
+        title: 'Day 05 — Slot 1: Economics — National Income & Related Aggregates',
+        subtitle: 'Complete Beginner-Friendly Long Summary + BSEB Golden Conversion Rules & Exam Traps',
+        sections: [
+          {
+            heading: '1. The Three Golden Conversion Rules (Heart of Macroeconomics)',
+            summary: 'National Income accounting revolves around 8 aggregates built from 3 pairs of concepts: Gross vs. Net, Domestic vs. National, and Market Price vs. Factor Cost. Once you master these three bridges, you can convert any aggregate into any other in seconds:\n• Gross − Depreciation = Net (and Net + Depreciation = Gross).\n• Domestic + NFIA = National (and National − NFIA = Domestic), where NFIA = Factor income received from abroad − Factor income paid to abroad.\n• Market Price − NIT = Factor Cost (and Factor Cost + NIT = Market Price), where NIT = Indirect Taxes − Subsidies.',
+            traps: '• National Income = NNP_FC (Always Net + National + Factor Cost).\n• Domestic Income = NDP_FC (Always Net + Domestic + Factor Cost).\n• Depreciation is also called "Consumption of Fixed Capital" in BSEB numericals.\n• Double-Negative Trap: If NFIA is negative (-300), Domestic → National means + (-300) = subtract 300!'
+          },
+          {
+            heading: '2. Domestic Territory vs. Normal Residents',
+            summary: 'Domestic Territory (Economic Territory) is the geographical territory administered by a government within which persons, goods, and capital circulate freely. It includes Indian embassies abroad, Indian ships/aircrafts operated by residents between two countries, and fishing vessels in international waters. A Normal Resident is an individual or institution who ordinarily resides in a country for more than one year and whose centre of economic interest lies in that country.',
+            traps: '• SBI branch in London = EXCLUDED from India\'s domestic territory (commercial banks abroad belong to host country).\n• Foreign embassies (USA/Japan) & WHO/IMF offices in New Delhi = EXCLUDED from India\'s domestic territory.\n• Indian citizen working in WHO office in New Delhi = Normal Resident of India.\n• Foreign tourists & short-term (<1 yr) visitors = NOT Normal Residents.'
+          },
+          {
+            heading: '3. Nominal GDP, Real GDP, GDP Deflator & Welfare',
+            summary: 'Nominal GDP measures current-year output at current-year prices, so it can rise purely due to inflation. Real GDP measures current-year output at constant base-year prices, making it the true indicator of physical economic growth. The GDP Deflator (Price Index) = (Nominal GDP / Real GDP) × 100. Therefore, Real GDP = (Nominal GDP / Price Index) × 100. However, Real GDP is not a perfect index of welfare because it ignores income distribution, non-monetary exchanges (homemaker services), and externalities (pollution vs. public parks).',
+            traps: '• Base-year Price Index is always 100.\n• Factor Income (wages, rent, interest, profit, dividend, broker commission) = INCLUDED in National Income.\n• Transfer Income (old-age pension, scholarships, pocket money, remittances from abroad) = EXCLUDED.\n• Earthquake/flood damage to machinery = Capital Loss (NOT Depreciation).'
+          }
+        ]
+      },
+      '5-2': {
+        title: 'Day 05 — Slot 2: English Prose Ch 5 & Hindi गद्य पाठ 5',
+        subtitle: 'Ideas That Have Helped Mankind (Bertrand Russell) + Articles/Determiners • रोज़ (अज्ञेय) + विशेषण व भेद',
+        sections: [
+          {
+            heading: '1. English Prose: Ideas That Have Helped Mankind (Bertrand Russell)',
+            summary: 'British philosopher and mathematician Bertrand Russell (1872–1970, 1950 Nobel Prize in Literature) explains how biologically weak early humans (Homo sapiens) survived without claws, fur, or speed through intelligence and social cooperation. He divides helpful ideas into two broad categories: (1) Knowledge & Technique, and (2) Morals & Politics. Key prehistoric breakthroughs include Numbers/Counting, Utilization of Fire (first used to keep wild beasts away at night; cooking was discovered accidentally), Domestication of Animals, Invention of Agriculture (linked to cruel fertility sacrifices), and Invention of Writing (made recorded history possible).',
+            traps: '• Author: Bertrand Russell (British, 1950 Nobel Prize).\n• First use of fire: Keeping wild beasts away (NOT cooking).\n• Birds vs. Humans: Birds die without foreseeing famine; humans suffer anxiety beforehand.\n• English Robins contrast: Robins peck elderly robins to death; humans give old-age pensions.'
+          },
+          {
+            heading: '2. English Grammar: Articles (A, An, The) & Determiners',
+            summary: 'Articles depend strictly on initial phonetic SOUND, not spelling: use "an" before vowel sounds (an honest man, an hour, an M.L.A., an S.D.O.) and "a" before consonant sounds (a university, a European, a one-rupee note). Use "the" before unique objects, rivers (the Ganga), mountain ranges (the Himalayas), superlatives, musical instruments (play the harmonium), and parallel comparatives (The higher you climb, the cooler it gets). Omit articles before general abstract/material nouns (Gold is precious; Honesty is the best policy), games, and languages.',
+            traps: '• "a European" & "a university" (sound "yoo" = consonant).\n• "some" = affirmative/polite offers; "any" = negative & standard questions (Is there any milk?).\n• Few/Little (almost none) vs. A few/A little (some) vs. The few/The little (all that is available).'
+          },
+          {
+            heading: '3. हिंदी गद्य पाठ 5: रोज़ (सच्चिदानंद हीरानंद वात्स्यायन \'अज्ञेय\')',
+            summary: '‘रोज़’ (1934) प्रयोगवाद के प्रवर्तक अज्ञेय (जन्म: 7 मार्च 1911, कुशीनगर) की प्रसिद्ध मनोवैज्ञानिक कहानी है। लेखक चार वर्ष बाद अपनी दूर की रिश्ते की बहन मालती से मिलने पहाड़ी गाँव जाते हैं। विवाह के बाद चुलबुली मालती का जीवन यांत्रिक और नीरस हो गया है। उसके पति महेश्वर सरकारी अस्पताल में डॉक्टर हैं जो प्रायः ‘गैंग्रीन’ (काँटा चुभने से सड़ने वाला घाव) का ऑपरेशन करते हैं। उनका छोटा रोगी बेटा टिटी है। दोपहर में पानी की प्रतीक्षा और घड़ी के घंटे गिनना मालती के एकाकीपन का प्रतीक है।',
+            traps: '• कहानी का पूर्व/मूल नाम: \'गैंग्रीन\' (विपथगा संग्रह में संकलित)।\n• महेश्वर दोपहर को मालती के लिए क्या लाए? — आम (अखबार में लिपटे)।\n• अज्ञेय को ज्ञानपीठ पुरस्कार: \'कितनी नावों में कितनी बार\' (1978)।\n• लेखक कितने वर्ष बाद मिले? — चार वर्ष बाद।'
+          },
+          {
+            heading: '4. हिंदी व्याकरण: विशेषण, उसके चार भेद एवं प्रविशेषण',
+            summary: 'संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द विशेषण कहलाते हैं। इसके 4 मुख्य भेद हैं: (1) गुणवाचक (काला घोड़ा, ईमानदार व्यक्ति), (2) संख्यावाचक — निश्चित (चार किताबें) व अनिश्चित (कुछ बच्चे), (3) परिमाणवाचक (माप-तौल) — निश्चित (दो किलो आम) व अनिश्चित (थोड़ा पानी), और (4) सार्वनामिक विशेषण (जब सर्वनाम संज्ञा से ठीक पहले आए: यह घर मेरा है)। विशेषण की भी विशेषता बताने वाले शब्द को प्रविशेषण कहते हैं (जैसे: "कश्मीरी सेब सिंदूरी लाल होता है" में \'सिंदूरी\')।',
+            traps: '• माप-तौल (किलो, लीटर, मीटर) = परिमाणवाचक; गिनती = संख्यावाचक।\n• \'इक\' प्रत्यय नियम: समाज + इक = सामाजिक; इतिहास + इक = ऐतिहासिक; दिन + इक = दैनिक।\n• सर्वनाम + तुरंत संज्ञा = सार्वनामिक विशेषण।'
+          }
+        ]
+      }
+    };
+
+    // Pre-loaded Day 5 Slot 4 Subjective Drill (Exact 7 Questions)
+    const INITIAL_SLOT4_DRILLS = {
+      '5': [
+        { qno: 'Q1 (2 Marks — Economics)', text: 'Distinguish between Domestic Income (NDP_FC) and National Income (NNP_FC) and write the conversion formula linking the two.' },
+        { qno: 'Q2 (2 Marks — Economics)', text: 'State with a 1-line reason whether each is included or excluded: (a) Profits earned by a branch of State Bank of India in London — included in India\'s Domestic Territory? (b) Dividend paid to Indian shareholders vs. money remitted by a son working abroad — which one is included in India\'s National Income?' },
+        { qno: 'Q3 (5 Marks — Economics Numerical)', text: 'Calculate Domestic Income (NDP_FC) and National Income (NNP_FC) from: GDP_MP = ₹8,500 cr, Consumption of Fixed Capital = ₹600 cr, Indirect Taxes = ₹750 cr, Subsidies = ₹250 cr, Factor income received from abroad = ₹300 cr, Factor income paid to abroad = ₹500 cr.' },
+        { qno: 'Q4 (2 Marks — English Prose)', text: 'How does Bertrand Russell contrast human care for the elderly with the behaviour of English robins in "Ideas That Have Helped Mankind"?' },
+        { qno: 'Q5 (3 Marks — English Grammar)', text: 'Fill in the blanks (a / an / the / some / any / little / a little / the little): (a) He is ______ European tourist visiting Nalanda. (b) Is there ______ water left in the bottle? (c) She spent ______ money she had saved for her exams.' },
+        { qno: 'Q6 (2 Marks — Hindi गद्य)', text: 'अज्ञेय जी का जन्म कब हुआ था और उन्हें किस कृति के लिए भारतीय ज्ञानपीठ पुरस्कार मिला? साथ ही लिखिए कि \'रोज़\' कहानी में महेश्वर दोपहर को मालती के लिए क्या लेकर आते हैं।' },
+        { qno: 'Q7 (3 Marks — Hindi व्याकरण)', text: '(a) \'समाज\' और \'इतिहास\' के शुद्ध विशेषण रूप लिखिए। (b) "दो किलो आम" और "कुछ बच्चे" — इन दोनों में विशेषण का सटीक भेद (उपभेद सहित) लिखिए।' }
+      ]
+    };
+
+    // Global State
+    let appState = loadState();
+    let currentTab = 'dashboard';
+    let currentNotesSlot = 1;
+    let uploadedPhotoBase64 = null;
+    let uploadedPhotoMime = null;
+
+    function getDefaultState() {
+      return {
+        theme: 'light',
+        activeDay: 5,
+        curriculum: JSON.parse(JSON.stringify(INITIAL_CURRICULUM)),
+        notes: JSON.parse(JSON.stringify(INITIAL_NOTES)),
+        omrData: {
+          '5': {
+            summary: { total: 85, core: 35, eng: 36, hin: 14 },
+            batches: {}
+          }
+        },
+        slot4Drills: JSON.parse(JSON.stringify(INITIAL_SLOT4_DRILLS)),
+        slot4Evaluations: {},
+        mistakes: JSON.parse(JSON.stringify(INITIAL_MISTAKES)),
+        coachChat: [
+          { role: 'model', text: 'Namaste! I am your **BSEB Class 12 Commerce AI Study Coach**. Ask me any doubt from Accountancy, Economics, BST, English, or Hindi — or ask for quick mnemonics and journal entry checks!' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Storage quota warning: consider backing up your data.', 'warning');
+      }
+    }
+
+    // ==================== UI UTILITIES ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        warning: 'bg-amber-500 text-slate-950',
+        info: 'bg-slate-900 dark:bg-indigo-600 text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+
+      const cancelBtn = document.getElementById('confirm-cancel');
+      const okBtn = document.getElementById('confirm-ok');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
+      };
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (appState.theme === 'dark') {
+        html.classList.add('dark');
+        document.getElementById('theme-label').textContent = 'Dark';
+      } else {
+        html.classList.remove('dark');
+        document.getElementById('theme-label').textContent = 'Light';
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      // Update Desktop & Mobile Nav active styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabId) {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition-all';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition-all';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabId) {
+          btn.classList.add('text-indigo-600', 'dark:text-indigo-400', 'bg-indigo-50', 'dark:bg-indigo-950/50');
+          btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+        } else {
+          btn.classList.remove('text-indigo-600', 'dark:text-indigo-400', 'bg-indigo-50', 'dark:bg-indigo-950/50');
+          btn.classList.add('text-slate-500', 'dark:text-slate-400');
+        }
+      });
+
+      if (tabId === 'notes') renderNotesView();
+      if (tabId === 'omr') renderOmrView();
+      if (tabId === 'slot4') renderSlot4View();
+      if (tabId === 'mistakes') { renderMistakeBank(); renderCoachChat(); }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function setActiveDay(dayNum) {
+      appState.activeDay = Number(dayNum);
+      saveState();
+      updateGlobalDayIndicators();
+      renderTimetable();
+      showToast(`Active working day set to Day ${String(dayNum).padStart(2, '0')}`, 'info');
+    }
+
+    function updateGlobalDayIndicators() {
+      const dayObj = appState.curriculum.find(d => d.day === appState.activeDay) || appState.curriculum[4];
+      const dayStr = String(dayObj.day).padStart(2, '0');
+      document.getElementById('sidebar-active-day').textContent = `Day ${dayStr} — Phase ${dayObj.phase}`;
+      document.getElementById('mobile-active-day').textContent = `Day ${dayStr} • Phase ${dayObj.phase}`;
+
+      // Banner
+      const nextPendingIdx = dayObj.slots.findIndex(s => !s);
+      const pendingText = nextPendingIdx === -1 ? 'All 4 Slots Mastered!' : `Slot ${nextPendingIdx + 1} Pending`;
+      document.getElementById('banner-day-badge').textContent = `ACTIVE DAY ${dayStr} • PHASE ${dayObj.phase}`;
+      document.getElementById('banner-title').textContent = `Resume Day ${dayStr} — ${pendingText}`;
+      document.getElementById('banner-subtitle').textContent = `${dayObj.slot1} • ${dayObj.slot2}`;
+
+      // KPIs
+      let totalSlotsDone = 0;
+      let fullDaysDone = 0;
+      appState.curriculum.forEach(d => {
+        const done = d.slots.filter(Boolean).length;
+        totalSlotsDone += done;
+        if (done === 4) fullDaysDone++;
+      });
+      document.getElementById('kpi-progress').textContent = `${totalSlotsDone} / 120`;
+      document.getElementById('kpi-days-done').textContent = `${fullDaysDone} Full Days Completed`;
+
+      const unmasteredCount = appState.mistakes.filter(m => !m.mastered).length;
+      document.getElementById('kpi-mistakes').textContent = unmasteredCount;
+      document.getElementById('sidebar-mistake-badge').textContent = unmasteredCount;
+
+      // Sync dropdowns
+      const notesSel = document.getElementById('notes-day-select');
+      const omrSel = document.getElementById('omr-day-select');
+      if (notesSel.options.length === 0) {
+        appState.curriculum.forEach(d => {
+          const opt1 = new Option(`Day ${String(d.day).padStart(2, '0')} — ${d.slot1.split(':')[0]}`, d.day);
+          const opt2 = new Option(`Day ${String(d.day).padStart(2, '0')} — ${d.slot1.split(':')[0]}`, d.day);
+          notesSel.add(opt1);
+          omrSel.add(opt2);
+        });
+      }
+      notesSel.value = appState.activeDay;
+      omrSel.value = appState.activeDay;
+    }
+
+    // ==================== TAB 1: TIMETABLE ====================
+    function renderTimetable() {
+      const filter = document.getElementById('phase-filter').value;
+      const tbody = document.getElementById('timetable-body');
+      tbody.innerHTML = '';
+
+      const phaseMeta = {
+        1: { title: 'PHASE 1: DAYS 01–13 — ECONOMICS & LANGUAGE PROSE', cls: 'bg-teal-700 text-white' },
+        2: { title: 'PHASE 2: DAYS 14–21 — BUSINESS STUDIES & POETRY', cls: 'bg-orange-600 text-white' },
+        3: { title: 'PHASE 3: DAYS 22–27 — ACCOUNTANCY & GRAMMAR / WRITING', cls: 'bg-purple-700 text-white' },
+        4: { title: 'PHASE 4: DAYS 28–30 — FULL BOARD SIMULATIONS & REVISION', cls: 'bg-rose-700 text-white' },
+      };
+
+      let lastPhase = null;
+      appState.curriculum.forEach(item => {
+        if (filter !== 'all' && String(item.phase) !== filter) return;
+
+        if (item.phase !== lastPhase) {
+          lastPhase = item.phase;
+          const headerTr = document.createElement('tr');
+          headerTr.innerHTML = `<td colspan="4" class="py-2 px-3 text-xs font-extrabold tracking-wide ${phaseMeta[item.phase].cls}">${phaseMeta[item.phase].title}</td>`;
+          tbody.appendChild(headerTr);
+        }
+
+        const isActive = item.day === appState.activeDay;
+        const tr = document.createElement('tr');
+        tr.className = `cursor-pointer transition ${isActive ? 'bg-indigo-50/90 dark:bg-indigo-950/40 ring-1 ring-inset ring-indigo-400' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}`;
+        tr.onclick = (e) => {
+          if (e.target.closest('button')) return;
+          setActiveDay(item.day);
+        };
+
+        const pillsHtml = item.slots.map((done, idx) => `
+          <button onclick="toggleSlotStatus(${item.day}, ${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold border transition ${done
+            ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}" title="Toggle Slot ${idx + 1}">
+            S${idx + 1}${done ? '✓' : ''}
+          </button>
+        `).join('');
+
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-extrabold whitespace-nowrap">
+            <span class="${isActive ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-900 dark:text-white'}">Day ${String(item.day).padStart(2, '0')}</span>
+            ${isActive ? '<span class="ml-1 inline-block w-2 h-2 rounded-full bg-indigo-600"></span>' : ''}
+          </td>
+          <td class="py-3 px-3 font-medium text-slate-800 dark:text-slate-200">${escapeHtml(item.slot1)}</td>
+          <td class="py-3 px-3 text-slate-700 dark:text-slate-300">${escapeHtml(item.slot2)}</td>
+          <td class="py-3 px-3 text-center"><div class="inline-flex gap-1">${pillsHtml}</div></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleSlotStatus(dayNum, slotIdx) {
+      const item = appState.curriculum.find(d => d.day === dayNum);
+      if (!item) return;
+      item.slots[slotIdx] = !item.slots[slotIdx];
+      saveState();
+      updateGlobalDayIndicators();
+      renderTimetable();
+      if (currentTab === 'notes') updateNotesCompleteBtn();
+    }
+
+    // ==================== GEMINI API HELPER (WITH EXPONENTIAL BACKOFF) ====================
+    async function callGeminiAPI(payload) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            if (res.status === 429 && attempt < delays.length) {
+              await new Promise(r => setTimeout(r, delays[attempt]));
+              continue;
+            }
+            throw new Error(`API Error ${res.status}`);
+          }
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty AI response');
+          return text;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    // ==================== TAB 2: AI DESCRIPTIVE NOTES STUDIO ====================
+    function setNotesSlot(slotNum) {
+      currentNotesSlot = slotNum;
+      renderNotesView();
+    }
+
+    function onNotesSelectionChange() {
+      const day = Number(document.getElementById('notes-day-select').value);
+      appState.activeDay = day;
+      saveState();
+      updateGlobalDayIndicators();
+      renderNotesView();
+    }
+
+    function updateNotesCompleteBtn() {
+      const dayObj = appState.curriculum.find(d => d.day === appState.activeDay);
+      const isDone = dayObj && dayObj.slots[currentNotesSlot - 1];
+      const btn = document.getElementById('btn-notes-complete');
+      if (isDone) {
+        btn.className = 'px-3.5 py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 border border-emerald-400 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition';
+        btn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> Slot Completed';
+      } else {
+        btn.className = 'px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition';
+        btn.innerHTML = '<i data-lucide="circle" class="w-4 h-4"></i> Mark Complete';
+      }
+      lucide.createIcons();
+    }
+
+    function toggleCurrentNoteSlotComplete() {
+      toggleSlotStatus(appState.activeDay, currentNotesSlot - 1);
+    }
+
+    function renderNotesView() {
+      const s1Btn = document.getElementById('notes-slot1-btn');
+      const s2Btn = document.getElementById('notes-slot2-btn');
+      if (currentNotesSlot === 1) {
+        s1Btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow';
+        s2Btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+      } else {
+        s2Btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow';
+        s1Btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+      }
+
+      updateNotesCompleteBtn();
+
+      const key = `${appState.activeDay}-${currentNotesSlot}`;
+      const note = appState.notes[key];
+      const dayObj = appState.curriculum.find(d => d.day === appState.activeDay);
+      const topic = currentNotesSlot === 1 ? dayObj.slot1 : dayObj.slot2;
+      const container = document.getElementById('notes-display');
+
+      if (!note) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+              <i data-lucide="book-open-text" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Day ${String(dayObj.day).padStart(2, '0')} — Slot ${currentNotesSlot}</h3>
+            <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 max-w-xl mx-auto">${escapeHtml(topic)}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">No notes cached yet. Click <strong>"Generate AI Long-Form BSEB Notes"</strong> above to create an exhaustive two-column study guide with Most Repeated Bihar Board Exam Traps.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      const rowsHtml = note.sections.map(sec => `
+        <tr class="print-break-avoid border-b border-slate-200 dark:border-slate-800">
+          <td class="p-4 align-top w-full md:w-[62%] block md:table-cell">
+            <h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base mb-2">${escapeHtml(sec.heading)}</h4>
+            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(sec.summary)}</div>
+          </td>
+          <td class="p-4 align-top w-full md:w-[38%] block md:table-cell bg-amber-50/90 dark:bg-amber-950/30 border-t md:border-t-0 md:border-l border-amber-200 dark:border-amber-800/60">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1.5 flex items-center gap-1">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Most Repeated BSEB Points &amp; Traps
+            </div>
+            <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 font-medium leading-relaxed whitespace-pre-line">${escapeHtml(sec.traps)}</div>
+          </td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="border-b-2 border-indigo-600 pb-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">BSEB Class 12 Commerce • Roadmap to 95% • Study Notes</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">${escapeHtml(note.title)}</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(note.subtitle)}</p>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse">
+            <thead class="hidden md:table-header-group">
+              <tr>
+                <th class="p-3.5 bg-slate-900 text-white text-xs font-extrabold uppercase tracking-wider w-[62%]">Detailed Long Summary, Concepts, Formulas &amp; Examples</th>
+                <th class="p-3.5 bg-amber-600 text-white text-xs font-extrabold uppercase tracking-wider w-[38%]">Most Repeated BSEB Exam Points, Key Terms &amp; Traps</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    async function generateAINotes() {
+      const dayObj = appState.curriculum.find(d => d.day === appState.activeDay);
+      const topic = currentNotesSlot === 1 ? dayObj.slot1 : dayObj.slot2;
+      const loadingEl = document.getElementById('notes-loading');
+      const displayEl = document.getElementById('notes-display');
+      const btn = document.getElementById('btn-generate-notes');
+
+      loadingEl.classList.remove('hidden');
+      displayEl.classList.add('hidden');
+      btn.disabled = true;
+
+      const prompt = `You are a top Bihar Board (BSEB) Class 12 Commerce tutor. Generate exhaustive, beginner-friendly, long-form descriptive study notes for Day ${dayObj.day}, Slot ${currentNotesSlot}: "${topic}".
+Assume the student has NEVER read the textbook before. Explain every concept, story plot, formula, or grammar rule deeply in clear paragraphs. For Hindi topics, write in crisp Devanagari Hindi.
+Return 4 detailed sections in the requested JSON format, where each section has:
+1. "heading": Clear section title
+2. "summary": Exhaustive, long-form conceptual explanation, full story summary, formulas, and solved examples
+3. "traps": Bullet points (using •) of the MOST REPEATED Bihar Board (BSEB) OMR exam facts, dates, authors, golden rules, exceptions, and common traps.`;
+
+      try {
+        const raw = await callGeminiAPI({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                title: { type: 'STRING' },
+                subtitle: { type: 'STRING' },
+                sections: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      heading: { type: 'STRING' },
+                      summary: { type: 'STRING' },
+                      traps: { type: 'STRING' }
+                    },
+                    required: ['heading', 'summary', 'traps']
+                  }
+                }
+              },
+              required: ['title', 'subtitle', 'sections']
+            }
+          }
+        });
+
+        const parsed = JSON.parse(raw);
+        appState.notes[`${appState.activeDay}-${currentNotesSlot}`] = parsed;
+        saveState();
+        showToast('AI Long-Form BSEB Notes generated and saved!', 'success');
+      } catch (err) {
+        showToast('Could not generate notes. Please try again.', 'error');
+      } finally {
+        loadingEl.classList.add('hidden');
+        displayEl.classList.remove('hidden');
+        btn.disabled = false;
+        renderNotesView();
+      }
+    }
+
+    // ==================== TAB 3: 100-MCQ OMR MARATHON ENGINE ====================
+    function onOmrDayChange() {
+      appState.activeDay = Number(document.getElementById('omr-day-select').value);
+      saveState();
+      updateGlobalDayIndicators();
+      renderOmrView();
+    }
+
+    function getDayOmrData(day) {
+      if (!appState.omrData[day]) {
+        appState.omrData[day] = { summary: { total: 0, core: 0, eng: 0, hin: 0 }, batches: {} };
+      }
+      return appState.omrData[day];
+    }
+
+    function renderOmrView() {
+      const data = getDayOmrData(appState.activeDay);
+      const batchNum = Number(document.getElementById('omr-batch-select').value);
+
+      // Update summary bars
+      let total = data.summary.total || 0;
+      let core = data.summary.core || 0;
+      let eng = data.summary.eng || 0;
+      let hin = data.summary.hin || 0;
+
+      // If graded batches exist, compute live totals from them
+      const gradedBatches = Object.values(data.batches).filter(b => b.graded);
+      if (gradedBatches.length > 0) {
+        total = 0; core = 0; eng = 0; hin = 0;
+        gradedBatches.forEach(b => {
+          b.questions.forEach((q, i) => {
+            if (b.userAnswers[i] === q.correct) {
+              total++;
+              if (q.subject === 'English') eng++;
+              else if (q.subject === 'Hindi') hin++;
+              else core++;
+            }
+          });
+        });
+      }
+
+      document.getElementById('omr-total-score').textContent = `${total} / 100`;
+      document.getElementById('omr-sub-core').textContent = `${core}/40`;
+      document.getElementById('omr-sub-eng').textContent = `${eng}/40`;
+      document.getElementById('omr-sub-hin').textContent = `${hin}/20`;
+      document.getElementById('omr-bar-core').style.width = `${Math.min(100, (core / 40) * 100)}%`;
+      document.getElementById('omr-bar-eng').style.width = `${Math.min(100, (eng / 40) * 100)}%`;
+      document.getElementById('omr-bar-hin').style.width = `${Math.min(100, (hin / 20) * 100)}%`;
+
+      // Render Batch 1-10 pills
+      const pillsEl = document.getElementById('omr-batch-pills');
+      pillsEl.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const b = data.batches[i];
+        const active = i === batchNum;
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700';
+        if (b?.graded) cls = 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700';
+        else if (b) cls = 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-300';
+        if (active) cls += ' ring-2 ring-indigo-500';
+
+        const btn = document.createElement('button');
+        btn.className = `py-1.5 px-2 rounded-lg text-[11px] font-bold border transition ${cls}`;
+        btn.textContent = b?.graded ? `B${i} (${b.score}/10)` : `B${i}`;
+        btn.onclick = () => {
+          document.getElementById('omr-batch-select').value = i;
+          renderOmrView();
+        };
+        pillsEl.appendChild(btn);
+      }
+
+      renderOmrBatch();
+    }
+
+    function renderOmrBatch() {
+      const data = getDayOmrData(appState.activeDay);
+      const batchNum = Number(document.getElementById('omr-batch-select').value);
+      const batch = data.batches[batchNum];
+      const container = document.getElementById('omr-questions-container');
+      const quickBar = document.getElementById('omr-quick-bar');
+      const submitBar = document.getElementById('omr-submit-bar');
+
+      if (!batch) {
+        quickBar.classList.add('hidden');
+        submitBar.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+              <i data-lucide="list-checks" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Batch ${batchNum} (Q${(batchNum - 1) * 10 + 1}–Q${batchNum * 10}) Ready</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">Click <strong>"Generate Batch (10 MCQs)"</strong> above to launch 4 Core Commerce + 4 English + 2 Hindi BSEB OMR questions.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      quickBar.classList.toggle('hidden', batch.graded);
+      submitBar.classList.toggle('hidden', batch.graded);
+
+      container.innerHTML = batch.questions.map((q, idx) => {
+        const qNum = (batchNum - 1) * 10 + idx + 1;
+        const selected = batch.userAnswers[idx];
+        const isGraded = batch.graded;
+        const isCorrect = selected === q.correct;
+
+        const badgeColor = q.subject === 'English'
+          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+          : q.subject === 'Hindi'
+          ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+          : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300';
+
+        const optionsHtml = ['A', 'B', 'C', 'D'].map(opt => {
+          let btnCls = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-400';
+          if (isGraded) {
+            if (opt === q.correct) btnCls = 'bg-emerald-100 dark:bg-emerald-900/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+            else if (opt === selected && selected !== q.correct) btnCls = 'bg-rose-100 dark:bg-rose-900/50 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+          } else if (opt === selected) {
+            btnCls = 'bg-indigo-600 border-indigo-600 text-white font-bold shadow-sm';
+          }
+          return `
+            <button ${isGraded ? 'disabled' : ''} onclick="selectOmrOption(${idx}, '${opt}')" class="omr-bubble text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${btnCls}">
+              <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-extrabold shrink-0 ${opt === selected && !isGraded ? 'border-white bg-white/20' : 'border-current'}">${opt}</span>
+              <span class="pt-0.5">${escapeHtml(q.options[opt])}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border ${isGraded ? (isCorrect ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800') : 'border-slate-200 dark:border-slate-800'} p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${badgeColor}">${escapeHtml(q.subject)}</span>
+              ${isGraded ? `<span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? '✓ Correct' : `✗ Wrong (Ans: ${q.correct})`}</span>` : ''}
+            </div>
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white"><span class="text-indigo-600 dark:text-indigo-400 mr-1.5">Q${qNum}.</span>${escapeHtml(q.question)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+            ${isGraded ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectOmrOption(qIdx, opt) {
+      const data = getDayOmrData(appState.activeDay);
+      const batchNum = Number(document.getElementById('omr-batch-select').value);
+      const batch = data.batches[batchNum];
+      if (!batch || batch.graded) return;
+      batch.userAnswers[qIdx] = opt;
+      saveState();
+      renderOmrBatch();
+    }
+
+    function applyQuickOmr() {
+      const raw = document.getElementById('omr-quick-input').value.toUpperCase();
+      const parts = raw.split(/[\s,]+/).filter(Boolean);
+      const data = getDayOmrData(appState.activeDay);
+      const batchNum = Number(document.getElementById('omr-batch-select').value);
+      const batch = data.batches[batchNum];
+      if (!batch || batch.graded) return;
+
+      let applied = 0;
+      parts.slice(0, 10).forEach((ans, idx) => {
+        if (['A', 'B', 'C', 'D'].includes(ans)) {
+          batch.userAnswers[idx] = ans;
+          applied++;
+        }
+      });
+      saveState();
+      renderOmrBatch();
+      showToast(`Filled ${applied} OMR bubbles from quick bar!`, 'success');
+    }
+
+    function gradeCurrentBatch() {
+      const data = getDayOmrData(appState.activeDay);
+      const batchNum = Number(document.getElementById('omr-batch-select').value);
+      const batch = data.batches[batchNum];
+      if (!batch || batch.graded) return;
+
+      let score = 0;
+      let addedTraps = 0;
+      batch.questions.forEach((q, idx) => {
+        if (batch.userAnswers[idx] === q.correct) {
+          score++;
+        } else {
+          // Auto-add wrong question to Mistake Bank
+          const trapText = q.trapNote || `${q.question} → Correct: (${q.correct}) ${q.options[q.correct]}`;
+          appState.mistakes.unshift({
+            id: `m_${Date.now()}_${idx}`,
+            subject: q.subject,
+            text: trapText,
+            mastered: false
+          });
+          addedTraps++;
+        }
+      });
+
+      batch.graded = true;
+      batch.score = score;
+      saveState();
+      updateGlobalDayIndicators();
+      renderOmrView();
+      showToast(`Batch ${batchNum} Graded: ${score}/10! ${addedTraps > 0 ? `${addedTraps} trap(s) saved to Mistake Bank.` : 'Perfect 10/10!'}`, score >= 8 ? 'success' : 'info');
+    }
+
+    async function generateOmrBatch() {
+      const dayObj = appState.curriculum.find(d => d.day === appState.activeDay);
+      const batchNum = Number(document.getElementById('omr-batch-select').value);
+      const loadingEl = document.getElementById('omr-loading');
+      const container = document.getElementById('omr-questions-container');
+      const btn = document.getElementById('btn-generate-batch');
+
+      loadingEl.classList.remove('hidden');
+      container.innerHTML = '';
+      btn.disabled = true;
+
+      const coreSubject = dayObj.slot1.split(':')[0].trim();
+      const prompt = `Generate exactly 10 high-yield Bihar Board (BSEB) Class 12 OMR MCQs for Day ${dayObj.day}, Batch ${batchNum}.
+Topics:
+- First 4 questions (subject: "${coreSubject}"): based on "${dayObj.slot1}"
+- Next 4 questions (subject: "English"): based on the English part of "${dayObj.slot2}"
+- Last 2 questions (subject: "Hindi", written in crisp Devanagari Hindi): based on the Hindi part of "${dayObj.slot2}"
+Make them authentic BSEB exam-level questions with 1-line explanations and a concise 1-line "trapNote" for the Mistake Bank.`;
+
+      try {
+        const raw = await callGeminiAPI({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  subject: { type: 'STRING' },
+                  question: { type: 'STRING' },
+                  options: {
+                    type: 'OBJECT',
+                    properties: {
+                      A: { type: 'STRING' },
+                      B: { type: 'STRING' },
+                      C: { type: 'STRING' },
+                      D: { type: 'STRING' }
+                    },
+                    required: ['A', 'B', 'C', 'D']
+                  },
+                  correct: { type: 'STRING' },
+                  explanation: { type: 'STRING' },
+                  trapNote: { type: 'STRING' }
+                },
+                required: ['subject', 'question', 'options', 'correct', 'explanation', 'trapNote']
+              }
+            }
+          }
+        });
+
+        const questions = JSON.parse(raw);
+        const data = getDayOmrData(appState.activeDay);
+        data.batches[batchNum] = {
+          questions,
+          userAnswers: Array(questions.length).fill(null),
+          graded: false,
+          score: 0
+        };
+        saveState();
+        showToast(`Batch ${batchNum} (10 MCQs) generated!`, 'success');
+      } catch (err) {
+        showToast('Failed to generate MCQs. Please try again.', 'error');
+      } finally {
+        loadingEl.classList.add('hidden');
+        btn.disabled = false;
+        renderOmrView();
+      }
+    }
+
+    // ==================== TAB 4: SLOT 4 SUBJECTIVE DRILL & AI PHOTO GRADER ====================
+    function renderSlot4View() {
+      const dayObj = appState.curriculum.find(d => d.day === appState.activeDay);
+      document.getElementById('slot4-day-subtitle').textContent = `Day ${String(dayObj.day).padStart(2, '0')} — ${dayObj.slot1} & ${dayObj.slot2}`;
+
+      const listEl = document.getElementById('slot4-questions-list');
+      const drill = appState.slot4Drills[String(appState.activeDay)];
+
+      if (!drill || drill.length === 0) {
+        listEl.innerHTML = `<p class="text-slate-500 text-xs py-6 text-center">No Slot 4 drill generated for Day ${dayObj.day} yet. Click <strong>"Generate Custom Slot 4 Drill"</strong> above to create BSEB Section-B questions targeting your Mistake Bank.</p>`;
+      } else {
+        listEl.innerHTML = drill.map(item => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <p class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">${escapeHtml(item.qno)}</p>
+            <p class="text-slate-800 dark:text-slate-200">${escapeHtml(item.text)}</p>
+          </div>
+        `).join('');
+      }
+
+      // Restore cached evaluation if any
+      const evalBox = document.getElementById('slot4-evaluation-result');
+      const savedEval = appState.slot4Evaluations[String(appState.activeDay)];
+      if (savedEval) {
+        evalBox.classList.remove('hidden');
+        evalBox.innerHTML = formatSimpleMarkdown(savedEval);
+      } else {
+        evalBox.classList.add('hidden');
+      }
+    }
+
+    function handleNotebookPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        uploadedPhotoMime = file.type || 'image/jpeg';
+        uploadedPhotoBase64 = dataUrl.split(',')[1];
+        document.getElementById('photo-preview-img').src = dataUrl;
+        document.getElementById('photo-placeholder').classList.add('hidden');
+        document.getElementById('photo-preview-wrap').classList.remove('hidden');
+        showToast('Notebook photo loaded! Click "Grade My Notebook with AI".', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function generateCustomSlot4Drill() {
+      const dayObj = appState.curriculum.find(d => d.day === appState.activeDay);
+      const activeTraps = appState.mistakes.filter(m => !m.mastered).slice(0, 8).map(m => `[${m.subject}] ${m.text}`).join('\n');
+      const loadingEl = document.getElementById('slot4-questions-loading');
+      const listEl = document.getElementById('slot4-questions-list');
+
+      loadingEl.classList.remove('hidden');
+      listEl.classList.add('hidden');
+
+      const prompt = `Create a 6-question BSEB Class 12 Section-B Subjective & Error-Fix Drill for Day ${dayObj.day}:
+Slot 1 Topic: ${dayObj.slot1}
+Slot 2 Topic: ${dayObj.slot2}
+Student's current unmastered Mistake Bank traps to specifically target:
+${activeTraps || 'None'}
+Include 2-mark short answers, one 5-mark numerical/long question, English questions, and Hindi questions (in Devanagari).`;
+
+      try {
+        const raw = await callGeminiAPI({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  qno: { type: 'STRING' },
+                  text: { type: 'STRING' }
+                },
+                required: ['qno', 'text']
+              }
+            }
+          }
+        });
+
+        appState.slot4Drills[String(appState.activeDay)] = JSON.parse(raw);
+        saveState();
+        showToast('Custom Slot 4 Drill generated!', 'success');
+      } catch (err) {
+        showToast('Failed to generate custom drill.', 'error');
+      } finally {
+        loadingEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        renderSlot4View();
+      }
+    }
+
+    async function gradeSlot4WithAI() {
+      const typedText = document.getElementById('slot4-text-answers').value.trim();
+      if (!uploadedPhotoBase64 && !typedText) {
+        showToast('Please upload a notebook photo or type your answers first.', 'warning');
+        return;
+      }
+
+      const drill = appState.slot4Drills[String(appState.activeDay)] || [];
+      const questionsText = drill.map(d => `${d.qno}: ${d.text}`).join('\n');
+
+      const loadingEl = document.getElementById('slot4-grading-loading');
+      const resultEl = document.getElementById('slot4-evaluation-result');
+      const btn = document.getElementById('btn-grade-notebook');
+
+      loadingEl.classList.remove('hidden');
+      resultEl.classList.add('hidden');
+      btn.disabled = true;
+
+      const parts = [
+        {
+          text: `You are a strict yet encouraging Bihar Board (BSEB) Class 12 Commerce examiner.
+Evaluate the student's submitted answers (from the attached handwritten notebook photo and/or typed text) against these Slot 4 questions:
+${questionsText}
+
+Typed answers (if any):
+${typedText || '(See attached handwritten photo)'}
+
+Provide a clear structured evaluation with:
+1. **Total Marks Earned** (out of total marks of the questions)
+2. **Question-by-Question Evaluation** (verify formulas, step-by-step arithmetic, 1-line reasons, English/Hindi grammar)
+3. **Arithmetic / Format Corrections** (point out any tiny calculation or spelling slips)
+4. **BSEB Board Presentation Tips** to score 95%+.`
+        }
+      ];
+
+      if (uploadedPhotoBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: uploadedPhotoMime,
+            data: uploadedPhotoBase64
+          }
+        });
+      }
+
+      try {
+        const feedback = await callGeminiAPI({ contents: [{ role: 'user', parts }] });
+        appState.slot4Evaluations[String(appState.activeDay)] = feedback;
+        // Mark Slot 4 complete automatically
+        const dayObj = appState.curriculum.find(d => d.day === appState.activeDay);
+        if (dayObj) dayObj.slots[3] = true;
+        saveState();
+        updateGlobalDayIndicators();
+        renderTimetable();
+        showToast('Notebook graded! Slot 4 marked complete.', 'success');
+      } catch (err) {
+        showToast('AI Grading failed. Please try again.', 'error');
+      } finally {
+        loadingEl.classList.add('hidden');
+        btn.disabled = false;
+        renderSlot4View();
+      }
+    }
+
+    // ==================== TAB 5: MISTAKE BANK & AI STUDY COACH ====================
+    function renderMistakeBank() {
+      const filter = document.getElementById('mistake-subject-filter').value;
+      const listEl = document.getElementById('mistake-list');
+      const items = appState.mistakes.filter(m => filter === 'All' || m.subject === filter);
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No mistake traps in this category. Great job!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(m => `
+        <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3 transition ${m.mastered
+          ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900 opacity-75'
+          : 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/60'}">
+          <div class="space-y-1 flex-1">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${m.mastered ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">${escapeHtml(m.subject)}</span>
+            <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 ${m.mastered ? 'line-through' : 'font-medium'}">${escapeHtml(m.text)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="toggleMistakeMastered('${m.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${m.mastered
+              ? 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              : 'bg-emerald-600 hover:bg-emerald-500 text-white'}">
+              ${m.mastered ? 'Undo' : 'Mastered ✓'}
+            </button>
+            <button onclick="deleteMistake('${m.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-100 dark:hover:bg-rose-900/40" title="Delete">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addCustomMistake() {
+      const subject = document.getElementById('new-mistake-subject').value;
+      const input = document.getElementById('new-mistake-text');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.mistakes.unshift({ id: `m_${Date.now()}`, subject, text, mastered: false });
+      input.value = '';
+      saveState();
+      updateGlobalDayIndicators();
+      renderMistakeBank();
+      showToast('Added to Mistake Bank!', 'success');
+    }
+
+    function toggleMistakeMastered(id) {
+      const m = appState.mistakes.find(x => x.id === id);
+      if (!m) return;
+      m.mastered = !m.mastered;
+      saveState();
+      updateGlobalDayIndicators();
+      renderMistakeBank();
+    }
+
+    function deleteMistake(id) {
+      appState.mistakes = appState.mistakes.filter(x => x.id !== id);
+      saveState();
+      updateGlobalDayIndicators();
+      renderMistakeBank();
+    }
+
+    function renderCoachChat() {
+      const box = document.getElementById('coach-messages');
+      box.innerHTML = appState.coachChat.map(msg => `
+        <div class="flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${msg.role === 'user'
+            ? 'bg-indigo-600 text-white rounded-br-sm'
+            : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-bl-sm'}">
+            ${formatSimpleMarkdown(msg.text)}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendCoachMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('coach-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appState.coachChat.push({ role: 'user', text });
+      input.value = '';
+      renderCoachChat();
+
+      const btn = document.getElementById('btn-coach-send');
+      btn.disabled = true;
+
+      try {
+        const reply = await callGeminiAPI({
+          systemInstruction: {
+            parts: [{ text: 'You are an expert Bihar Board (BSEB) Class 12 Commerce AI Study Coach for Accountancy, Economics, Business Studies, English, and Hindi. Give concise, high-yield answers, mnemonics, journal entries, and exam tips. Use Devanagari for Hindi questions.' }]
+          },
+          contents: appState.coachChat.slice(-10).map(m => ({
+            role: m.role === 'user' ? 'user' : 'model',
+            parts: [{ text: m.text }]
+          }))
+        });
+        appState.coachChat.push({ role: 'model', text: reply });
+        saveState();
+      } catch (err) {
+        appState.coachChat.push({ role: 'model', text: 'Sorry, I could not connect right now. Please try again in a moment.' });
+      } finally {
+        btn.disabled = false;
+        renderCoachChat();
+      }
+    }
+
+    function clearCoachChat() {
+      showConfirm('Clear Chat History', 'Are you sure you want to clear your AI Study Coach conversation?', () => {
+        appState.coachChat = [
+          { role: 'model', text: 'Chat cleared! Ask me any BSEB Class 12 Commerce doubt whenever you are ready.' }
+        ];
+        saveState();
+        renderCoachChat();
+      });
+    }
+
+    // ==================== BACKUP & RESTORE (JSON) ====================
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `BSEB_Roadmap_95_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded!', 'success');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.curriculum) throw new Error('Invalid backup file');
+          appState = { ...getDefaultState(), ...parsed };
+          saveState();
+          initApp();
+          showToast('Study OS data restored successfully!', 'success');
+        } catch (err) {
+          showToast('Invalid backup JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==================== HELPERS ====================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatSimpleMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    // ==================== INITIALIZE APP ====================
+    function initApp() {
+      applyTheme();
+      updateGlobalDayIndicators();
+      renderTimetable();
+      switchTab(currentTab);
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

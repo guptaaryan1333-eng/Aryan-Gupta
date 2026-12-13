@@ -1,0 +1,6 @@
+{
+  "name": "Roadmap 95",
+  "description": "Class 12 Commerce 30-day AI study OS with two-column notes, 100-MCQ OMR marathon, notebook photo grader, mistake bank, and study coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

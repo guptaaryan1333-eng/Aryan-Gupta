@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Graduation cap top diamond -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 L82,42 L54,56 L26,42 Z" />
+    <!-- Graduation cap body -->
+    <path
+        android:fillColor="#E0E7FF"
+        android:pathData="M36,49.5 L36,64 C36,69.5 44,74 54,74 C64,74 72,69.5 72,64 L72,49.5 L54,58.5 Z" />
+    <!-- Tassel cord and gold medallion -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M78,45 L81,45 L81,64 L78,64 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M79.5,63 C82,63 84,65 84,67.5 C84,70 82,72 79.5,72 C77,72 75,70 75,67.5 C75,65 77,63 79.5,63 Z" />
+    <!-- Golden 95% star accent badge -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M54,37 L56.2,41.2 L60.8,41.8 L57.4,45 L58.2,49.5 L54,47.3 L49.8,49.5 L50.6,45 L47.2,41.8 L51.8,41.2 Z" />
+</vector>

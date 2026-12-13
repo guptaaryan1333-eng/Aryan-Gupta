@@ -1,0 +1,278 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidSubject(subject) {
+      return subject is string && subject.size() >= 1 && subject.size() <= 40 &&
+             subject in ['Economics', 'English', 'Hindi', 'Accountancy', 'Business Studies'];
+    }
+
+    // --- Validation Helpers ---
+    function isValidStudyProfile(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.activeDay is int && data.activeDay >= 1 && data.activeDay <= 30 &&
+             data.themeMode is string && data.themeMode.size() <= 10 && data.themeMode in ['light', 'dark'] &&
+             data.seeded is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudyDay(data) {
+      return data.dayNumber is int && data.dayNumber >= 1 && data.dayNumber <= 30 &&
+             data.phase is int && data.phase >= 1 && data.phase <= 4 &&
+             data.slot1Topic is string && data.slot1Topic.size() >= 1 && data.slot1Topic.size() <= 240 &&
+             data.slot2Topic is string && data.slot2Topic.size() >= 1 && data.slot2Topic.size() <= 240 &&
+             data.slot1Done is bool &&
+             data.slot2Done is bool &&
+             data.slot3Done is bool &&
+             data.slot4Done is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudyNote(data) {
+      return data.dayNumber is int && data.dayNumber >= 1 && data.dayNumber <= 30 &&
+             data.slotNumber is int && data.slotNumber >= 1 && data.slotNumber <= 2 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 300 &&
+             data.subtitle is string && data.subtitle.size() <= 500 &&
+             data.sections is list && data.sections.size() <= 12 &&
+             (data.sections.size() == 0 || data.sections[0] is map) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOmrSummary(data) {
+      return data.dayNumber is int && data.dayNumber >= 1 && data.dayNumber <= 30 &&
+             data.totalScore is int && data.totalScore >= 0 && data.totalScore <= 100 &&
+             data.coreScore is int && data.coreScore >= 0 && data.coreScore <= 40 &&
+             data.englishScore is int && data.englishScore >= 0 && data.englishScore <= 40 &&
+             data.hindiScore is int && data.hindiScore >= 0 && data.hindiScore <= 20 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOmrBatch(data) {
+      return data.dayNumber is int && data.dayNumber >= 1 && data.dayNumber <= 30 &&
+             data.batchNumber is int && data.batchNumber >= 1 && data.batchNumber <= 10 &&
+             data.questions is list && data.questions.size() <= 15 &&
+             (data.questions.size() == 0 || data.questions[0] is map) &&
+             data.userAnswers is list && data.userAnswers.size() <= 15 &&
+             (data.userAnswers.size() == 0 || data.userAnswers[0] is string) &&
+             data.graded is bool &&
+             data.score is int && data.score >= 0 && data.score <= 15 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSlot4Drill(data) {
+      return data.dayNumber is int && data.dayNumber >= 1 && data.dayNumber <= 30 &&
+             data.questions is list && data.questions.size() <= 15 &&
+             (data.questions.size() == 0 || data.questions[0] is map) &&
+             data.evaluation is string && data.evaluation.size() <= 25000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMistakeTrap(data) {
+      return isValidSubject(data.subject) &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 1000 &&
+             data.mastered is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCoachMessage(data) {
+      return data.role is string && data.role.size() <= 10 && data.role in ['user', 'model'] &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 12000 &&
+             data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 1000000 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'activeDay', 'themeMode', 'seeded', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'activeDay', 'themeMode', 'seeded', 'createdAt', 'updatedAt']) &&
+                       isValidStudyProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidStudyProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['activeDay', 'themeMode', 'seeded', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /days/{dayId} {
+        allow get: if isOwner(userId) && isValidId(dayId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(dayId) &&
+                         incoming().keys().hasAll(['dayNumber', 'phase', 'slot1Topic', 'slot2Topic', 'slot1Done', 'slot2Done', 'slot3Done', 'slot4Done', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['dayNumber', 'phase', 'slot1Topic', 'slot2Topic', 'slot1Done', 'slot2Done', 'slot3Done', 'slot4Done', 'createdAt', 'updatedAt']) &&
+                         isValidStudyDay(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(dayId) &&
+                         isValidStudyDay(incoming()) &&
+                         incoming().dayNumber == existing().dayNumber &&
+                         incoming().phase == existing().phase &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['slot1Topic', 'slot2Topic', 'slot1Done', 'slot2Done', 'slot3Done', 'slot4Done', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(dayId);
+      }
+
+      match /notes/{noteId} {
+        allow get: if isOwner(userId) && isValidId(noteId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(noteId) &&
+                         incoming().keys().hasAll(['dayNumber', 'slotNumber', 'title', 'subtitle', 'sections', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['dayNumber', 'slotNumber', 'title', 'subtitle', 'sections', 'createdAt', 'updatedAt']) &&
+                         isValidStudyNote(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(noteId) &&
+                         isValidStudyNote(incoming()) &&
+                         incoming().dayNumber == existing().dayNumber &&
+                         incoming().slotNumber == existing().slotNumber &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'subtitle', 'sections', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(noteId);
+      }
+
+      match /omrSummaries/{summaryId} {
+        allow get: if isOwner(userId) && isValidId(summaryId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(summaryId) &&
+                         incoming().keys().hasAll(['dayNumber', 'totalScore', 'coreScore', 'englishScore', 'hindiScore', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['dayNumber', 'totalScore', 'coreScore', 'englishScore', 'hindiScore', 'createdAt', 'updatedAt']) &&
+                         isValidOmrSummary(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(summaryId) &&
+                         isValidOmrSummary(incoming()) &&
+                         incoming().dayNumber == existing().dayNumber &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['totalScore', 'coreScore', 'englishScore', 'hindiScore', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(summaryId);
+      }
+
+      match /omrBatches/{batchId} {
+        allow get: if isOwner(userId) && isValidId(batchId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(batchId) &&
+                         incoming().keys().hasAll(['dayNumber', 'batchNumber', 'questions', 'userAnswers', 'graded', 'score', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['dayNumber', 'batchNumber', 'questions', 'userAnswers', 'graded', 'score', 'createdAt', 'updatedAt']) &&
+                         isValidOmrBatch(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(batchId) &&
+                         isValidOmrBatch(incoming()) &&
+                         incoming().dayNumber == existing().dayNumber &&
+                         incoming().batchNumber == existing().batchNumber &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['questions', 'userAnswers', 'graded', 'score', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(batchId);
+      }
+
+      match /slot4Drills/{drillId} {
+        allow get: if isOwner(userId) && isValidId(drillId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(drillId) &&
+                         incoming().keys().hasAll(['dayNumber', 'questions', 'evaluation', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['dayNumber', 'questions', 'evaluation', 'createdAt', 'updatedAt']) &&
+                         isValidSlot4Drill(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(drillId) &&
+                         isValidSlot4Drill(incoming()) &&
+                         incoming().dayNumber == existing().dayNumber &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['questions', 'evaluation', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(drillId);
+      }
+
+      match /mistakes/{mistakeId} {
+        allow get: if isOwner(userId) && isValidId(mistakeId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(mistakeId) &&
+                         incoming().keys().hasAll(['subject', 'text', 'mastered', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['subject', 'text', 'mastered', 'createdAt', 'updatedAt']) &&
+                         isValidMistakeTrap(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(mistakeId) &&
+                         isValidMistakeTrap(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['subject', 'text', 'mastered', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(mistakeId);
+      }
+
+      match /coachMessages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(messageId) &&
+                         incoming().keys().hasAll(['role', 'text', 'orderIndex', 'createdAt']) &&
+                         incoming().keys().hasOnly(['role', 'text', 'orderIndex', 'createdAt']) &&
+                         isValidCoachMessage(incoming());
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+    }
+  }
+}

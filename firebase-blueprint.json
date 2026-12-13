@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "StudyProfile": {
+      "title": "StudyProfile",
+      "description": "User-scoped Study OS preferences and seeding status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "activeDay": { "type": "integer", "description": "Active study day from 1 to 30." },
+        "themeMode": { "type": "string", "enum": ["light", "dark"], "description": "UI color scheme preference." },
+        "seeded": { "type": "boolean", "description": "True once the initial 30-day curriculum and Day 5 starter data are seeded." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "activeDay", "themeMode", "seeded", "createdAt", "updatedAt"]
+    },
+    "StudyDay": {
+      "title": "StudyDay",
+      "description": "One day in the 30-day BSEB Class 12 Commerce timetable with 4-slot completion tracking.",
+      "type": "object",
+      "properties": {
+        "dayNumber": { "type": "integer", "description": "Day index 1 to 30." },
+        "phase": { "type": "integer", "description": "Study phase 1 to 4." },
+        "slot1Topic": { "type": "string", "description": "Slot 1 Core Commerce topic." },
+        "slot2Topic": { "type": "string", "description": "Slot 2 English and Hindi topic." },
+        "slot1Done": { "type": "boolean" },
+        "slot2Done": { "type": "boolean" },
+        "slot3Done": { "type": "boolean" },
+        "slot4Done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["dayNumber", "phase", "slot1Topic", "slot2Topic", "slot1Done", "slot2Done", "slot3Done", "slot4Done", "createdAt", "updatedAt"]
+    },
+    "StudyNoteDoc": {
+      "title": "StudyNoteDoc",
+      "description": "Two-column long-form BSEB descriptive study notes for a specific day and slot.",
+      "type": "object",
+      "properties": {
+        "dayNumber": { "type": "integer" },
+        "slotNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "sections": { "type": "array", "description": "List of section maps containing heading, summary, and traps." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["dayNumber", "slotNumber", "title", "subtitle", "sections", "createdAt", "updatedAt"]
+    },
+    "OmrSummaryDoc": {
+      "title": "OmrSummaryDoc",
+      "description": "Baseline/aggregate OMR marathon summary for a study day.",
+      "type": "object",
+      "properties": {
+        "dayNumber": { "type": "integer" },
+        "totalScore": { "type": "integer" },
+        "coreScore": { "type": "integer" },
+        "englishScore": { "type": "integer" },
+        "hindiScore": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["dayNumber", "totalScore", "coreScore", "englishScore", "hindiScore", "createdAt", "updatedAt"]
+    },
+    "OmrBatchDoc": {
+      "title": "OmrBatchDoc",
+      "description": "A 10-question OMR marathon batch with selected answers and graded status.",
+      "type": "object",
+      "properties": {
+        "dayNumber": { "type": "integer" },
+        "batchNumber": { "type": "integer" },
+        "questions": { "type": "array", "description": "Up to 10 MCQ maps with subject, question, optionA-D, correct, explanation, trapNote." },
+        "userAnswers": { "type": "array", "description": "Up to 10 string selections (empty string or A/B/C/D)." },
+        "graded": { "type": "boolean" },
+        "score": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["dayNumber", "batchNumber", "questions", "userAnswers", "graded", "score", "createdAt", "updatedAt"]
+    },
+    "Slot4DrillDoc": {
+      "title": "Slot4DrillDoc",
+      "description": "Slot 4 subjective drill questions and AI notebook evaluation feedback for a study day.",
+      "type": "object",
+      "properties": {
+        "dayNumber": { "type": "integer" },
+        "questions": { "type": "array", "description": "List of subjective question maps with qno and text." },
+        "evaluation": { "type": "string", "description": "Markdown evaluation returned by the AI examiner." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["dayNumber", "questions", "evaluation", "createdAt", "updatedAt"]
+    },
+    "MistakeTrapDoc": {
+      "title": "MistakeTrapDoc",
+      "description": "Exam trap or mistake note tracked in the Mistake Bank.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "enum": ["Economics", "English", "Hindi", "Accountancy", "Business Studies"] },
+        "text": { "type": "string" },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["subject", "text", "mastered", "createdAt", "updatedAt"]
+    },
+    "CoachMessageDoc": {
+      "title": "CoachMessageDoc",
+      "description": "Message in the user's BSEB AI Study Coach conversation.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["role", "text", "orderIndex", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudyProfile" },
+      "description": "User study profile and preferences."
+    },
+    "/users/{userId}/days/{dayId}": {
+      "schema": { "$ref": "#/entities/StudyDay" },
+      "description": "30-day BSEB study timetable items."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNoteDoc" },
+      "description": "Cached and AI-generated two-column study notes."
+    },
+    "/users/{userId}/omrSummaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/OmrSummaryDoc" },
+      "description": "Daily OMR baseline and aggregate score summaries."
+    },
+    "/users/{userId}/omrBatches/{batchId}": {
+      "schema": { "$ref": "#/entities/OmrBatchDoc" },
+      "description": "10-MCQ OMR marathon batches per study day."
+    },
+    "/users/{userId}/slot4Drills/{drillId}": {
+      "schema": { "$ref": "#/entities/Slot4DrillDoc" },
+      "description": "Slot 4 subjective drills and AI notebook evaluations."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeTrapDoc" },
+      "description": "User Mistake Bank traps."
+    },
+    "/users/{userId}/coachMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoachMessageDoc" },
+      "description": "AI Study Coach chat history."
+    }
+  }
+}
